@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """Compare the reference audits, run by auditkit as user methods, with the paper's result
-files, run by run (ARI, smallest-cluster F1, failure mode), and their cards with Table 8.
+files, run by run (ARI, smallest-cluster F1, failure mode), and their cards with the paper's audit-card table.
 
     python scripts/compare_with_paper.py --results ../clustaudit/benchmarks/classical/results --audits docs/audits
 """
@@ -15,7 +15,7 @@ FILES = {"overlap": "sweeps_v2/sweep_overlap_fixed.csv", "imbalance": "sweeps_v2
          "inter_density": "sweeps_v2/sweep_inter_density_fixed.csv", "intra_density": "sweeps_v2/sweep_intra_density_fixed.csv",
          "eta_int": "sweeps_v2/sweep_eta_int_fixed_eta0.3.csv", "anisotropy": "exp2_sensitivity_analysis/exp2_results_fixed_anisotropy.csv",
          "suite": "exp1_difficulty_validation/exp1_results_fixed.csv"}
-# Table 8 of the paper (protocol F); DPC was not run on the anisotropy sweep in the paper
+# The audit-card table of the paper (protocol F); DPC was not run on the anisotropy sweep in the paper
 TABLE8 = {
     "kmeans":   ["1 [0.8, 1]", "8 [5, >max]", ">max [0.75, >max]", "0.04 / 1.00", "0.89 / 0.06", "silent (1.00)"],
     "gmm":      ["0.2 [0.2, 0.4]", "4 [1, 5]", "0 [0, >max]", "0.00 / 0.92", "0.73 / 0.05", "silent"],
@@ -71,7 +71,7 @@ def main():
         cmp = [("✓" if (t is None or c == t or (t in (">max", "silent", "detectable") and c.startswith(t))) else "✗") for c, t in zip(card, t8)]
         ok &= "✗" not in cmp
         print(f"{aid:9s} runs compared {n:3d}, identical ARI {same:3d}, max |dARI| {worst:.2e}, same failure mode {modes:3d} | "
-              f"card vs Table 8: {' '.join(cmp)}  {' | '.join(card)}")
+              f"card vs paper: {' '.join(cmp)}  {' | '.join(card)}")
         ok &= same == n
     print("ALL MATCH" if ok else "DIFFERENCES FOUND")
     return 0 if ok else 1

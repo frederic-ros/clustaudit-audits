@@ -166,7 +166,7 @@ def test_reference_audit_reproduces_the_published_card(ref, tmp_path, kmeans_lab
 
 
 def test_paper_table8_rows_are_published():
-    # Table 8 of the paper, protocol F (DPC: the paper did not run the anisotropy sweep)
+    # The audit-card table of the paper, protocol F (DPC: the paper did not run the anisotropy sweep)
     t8 = {"kmeans": ["1 [0.8, 1]", "8 [5, >max]", ">max [0.75, >max]", "0.04 / 1.00", "0.89 / 0.06", "silent (1.00)"],
           "hdbscan": ["0.4 [0.2, 0.4]", "3 [1, 3]", ">max [0, >max]", "1.00 / 0.34", "0.97 / 0.39", "detectable (1.00)"],
           "average": ["≤0.2", "≤1", "≤0", "0.00 / 0.97", "0.00 / 0.02", "silent (1.00)"],

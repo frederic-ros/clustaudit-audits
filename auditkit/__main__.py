@@ -193,7 +193,7 @@ def main(argv=None):
 
     p = sub.add_parser("battery", help="build or verify the battery")
     p.add_argument("action", choices=["build", "verify"]); p.add_argument("--battery", default=DEFAULT_BATTERY)
-    p.add_argument("--suite", help="datasets/suite of the clustaudit 2.2.0 release (build only)")
+    p.add_argument("--suite", help="datasets/suite of the clustaudit 2.2 release (build only)")
     p.set_defaults(func=cmd_battery)
 
     a = ap.parse_args(argv)

@@ -404,7 +404,7 @@
 
     // numbers
     const head8 = ['σ_crit [seed range]', 'α_crit [seed range]', 'δ_crit [seed range]', 'noise: distant / bridge', 'ρ = 5: ARI / F1 min', 'failure at σ max'];
-    const numbers = el('details', {}, el('summary', { text: 'The numbers (Table 8 format and every sweep level)' }), el('div', { class: 'stack' },
+    const numbers = el('details', {}, el('summary', { text: 'The numbers (audit-card format and every sweep level)' }), el('div', { class: 'stack' },
       table(head8, [cd.row]),
       ...order.map(k => { const s = sw[k]; return el('div', { class: 'stack', style: 'gap:6px;margin-top:10px' }, el('strong', { text: `${s.label} (${s.symbol}): ${s.what}` }),
         table(['level', 'mean ARI', 'per seed', 'smallest-cluster F1', 'ok', 'silent', 'detectable', 'error'],

@@ -5,7 +5,7 @@ Scoring: from labels to an audit card
 ``score`` reads the labels written by ``auditkit.label`` and the battery, evaluates
 every run with clustaudit's evaluation (``clustaudit.audit.evaluation.evaluate_run``,
 the function used for the paper), and computes the audit card with the rules of the
-paper's Table 8 (analysis/make_paper_tables_v2.py):
+paper's audit-card table (analysis/make_paper_tables_v2.py):
 
 * critical level of a sweep = first level where the mean inlier ARI over the five
   seeds falls below 0.5, with the range of the per-seed critical levels; ">max" when
@@ -269,7 +269,7 @@ def score(battery_root: str, labels_path: str, info: MethodInfo, audit_id: str,
                    "source_sha256": info.source_sha256, "reference_audit": reference},
         "battery": {"name": bat.name, "manifest_sha256": bat.manifest_sha256, "n_datasets": len(bat)},
         "scoring": {"clustaudit": getattr(clustaudit, "__version__", "?"), "python": platform.python_version(),
-                    "threshold": THRESHOLD, "software_doi": "10.5281/zenodo.24239816"},
+                    "threshold": THRESHOLD, "software_doi": "10.5281/zenodo.24490561"},
         "run": {"wall_time_s": _num(rm.get("wall_time_s"), 1), "jobs": rm.get("jobs"),
                 "timeout_s": rm.get("timeout_s"),
                 "environment": {k: str(env.get(k, ""))[:80] for k in ("python", "numpy", "scikit-learn", "platform", "cpu_count")}},

@@ -3,8 +3,11 @@
 Audit cards for clustering algorithms, on the battery of the paper
 
 > F. Ros, R. Riad, Y. Nasser. *Interventional Auditing of Clustering Algorithms: Controlled
-> Difficulty Sweeps Beyond Benchmarking* (submitted). Software: clustaudit 2.2.0,
-> [doi:10.5281/zenodo.24239816](https://doi.org/10.5281/zenodo.24239816).
+> Difficulty Sweeps Beyond Benchmarking* (submitted). Software: clustaudit 2.2.2,
+> [doi:10.5281/zenodo.24490561](https://doi.org/10.5281/zenodo.24490561).
+
+**Status: first prototype.** The site, the submission form and the audit workflow work end
+to end (see the example submission below), but they may still change.
 
 A ranking says which method scored best. An audit card says where a method breaks (the
 critical level of each factor, with its range over seeds), how noise placement and size
@@ -13,7 +16,7 @@ or **detectably** (a degenerate output a user can see).
 
 This repository holds:
 
-* `auditkit/`: the audit engine, a thin layer over clustaudit 2.2.0;
+* `auditkit/`: the audit engine, a thin layer over clustaudit (2.2.2, the version of the paper);
 * `battery/paper-v2.2/`: the frozen battery, 250 datasets (1000 points, 20 dimensions, 5 clusters);
 * `methods/reference/`: the nine classical methods of the paper, written as ordinary submissions;
 * `docs/`: the static site (GitHub Pages): gallery, audit cards, in-browser quick test;
@@ -64,7 +67,7 @@ each on two cores.
 | imbalance | ρ = 1 … 5 | sweep base |
 | eta_int | 0 … 1, total noise η = 0.3 | sweep base, η = 0.3 |
 
-The card follows the rules of the paper's Table 8 (`auditkit/score.py`): the critical
+The card follows the rules of the paper's audit-card table (`auditkit/score.py`): the critical
 level is the first level where the mean inlier ARI over the five seeds falls below 0.5,
 reported with the range of the per-seed levels; noise placement is the mean ARI with all
 the noise distant and all of it between clusters; imbalance is the ARI and the
@@ -85,7 +88,19 @@ clusters next to the partition the method returned ("See where it breaks").
 **Reproduction of the paper.** The reference methods, run by auditkit as submissions,
 give the paper's results run by run: 2,205 runs compared, identical ARI (up to the
 6-decimal rounding of `audit.json`) and identical failure mode, and the nine cards equal
-Table 8 (DPC, which the paper did not run on the anisotropy sweep, gets an α value here).
+the paper's audit-card table (DPC, which the paper did not run on the anisotropy sweep,
+gets an α value here). The cards were computed with clustaudit 2.2.0; re-running them with
+2.2.2, the version of the paper, gives the same cards (2.2.1 and 2.2.2 changed only the
+figures, the Windows logs and the deep tier).
+
+One caveat when re-running: OPTICS is deterministic on a given machine, but its ordering of
+tied points depends on floating-point rounding, which differs between processors. On another
+processor, 12 of its 250 runs gave a different ARI, without changing its card at the
+precision shown; `compare_with_paper.py` then lists these runs.
+
+**Example submission.** `my-kmeans-1` is K-Means submitted through the public form
+(issue #1) and run on GitHub Actions. It reproduces the reference K-Means card run by run
+(250/250 identical ARI), and shows the complete path from submission to published card.
 
 ```bash
 python scripts/reference_audits.py --jobs 4      # rebuild docs/audits for the nine methods
@@ -150,7 +165,8 @@ tests/           test_auditkit.py
 ```
 
 The battery is rebuilt with `python -m auditkit battery build --suite <clustaudit>/datasets/suite`
-(it needs clustaudit 2.2.0, which holds the generator); `python -m auditkit battery verify`
+(it was built with clustaudit 2.2.0, which holds the generator; the generator and the suite
+are unchanged in 2.2.2); `python -m auditkit battery verify`
 checks every file against the manifest.
 
 MIT licence.

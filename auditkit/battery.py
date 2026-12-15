@@ -5,7 +5,7 @@ The audit battery
 A battery is a frozen set of labelled datasets plus a manifest. Every method is run on
 exactly the same files, so audits made months apart, on different machines, stay
 comparable. Battery ``paper-v2.2`` is the one behind the audit cards of the paper
-(Table 8):
+(audit-card table):
 
 * ``suite``: the 75-dataset suite (three regimes x five variants x five seeds);
 * six single-factor sweeps, five seeds per level, n = 1000, d = 20, K = 5:
@@ -22,7 +22,7 @@ comparable. Battery ``paper-v2.2`` is the one behind the audit cards of the pape
   ============== ======================================== ===========================
 
 Loading and verifying a battery needs numpy only. Building one (``build``) needs
-clustaudit 2.2.0, which holds the generator.
+clustaudit 2.2 (2.2.0 to 2.2.2 hold the same generator).
 """
 from __future__ import annotations
 
@@ -223,9 +223,9 @@ def build(out_dir: str | os.PathLike, suite_dir: str | os.PathLike, n: int = 100
     manifest = {
         "name": NAME,
         "description": "Battery of the audit cards of Ros, Riad, Nasser, Interventional Auditing of "
-                       "Clustering Algorithms (Table 8): the 75-dataset suite and six single-factor sweeps.",
+                       "Clustering Algorithms (audit-card table): the 75-dataset suite and six single-factor sweeps.",
         "generator": f"clustaudit {getattr(clustaudit, '__version__', '?')}",
-        "software_doi": "10.5281/zenodo.24239816",
+        "software_doi": "10.5281/zenodo.24490561",
         "seeds": SEEDS,
         "groups": {"suite": SUITE, **GROUPS},
         "datasets": entries,
